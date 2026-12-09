@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Web kỷ yếu 12E</title>
+<meta name="claude:search" content="Trang web kỷ yếu – lưu bút của một lớp học: mở đầu bằng câu đố mật khẩu về lớp, rồi đến ảnh bìa cả lớp, thẻ thành viên bấm vào xem sở thích và lời nhắn, bộ sưu tập khoảnh khắc có thả cảm xúc, dòng thời gian, phim kỷ niệm, bảng giấy nhớ lời nhắn nhủ và nút bật nhạc. Nền xanh bạc hà nhạt, tiêu đề chữ viết tay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hoài niệm, trong trẻo, tuổi học trò.
+   IDEA: cuốn lưu bút của lớp, mở bằng câu đố chỉ người trong lớp mới biết.
+   PICTURE: ảnh cả lớp tràn màn hình, thẻ thành viên, giấy nhớ nhiều màu.
+   COLOUR+TYPE: nền bạc hà nhạt, mực xanh than, hồng phấn nhấn; Dancing Script + Be Vietnam Pro.
+   LAYOUT: thanh menu dính trên cùng, các phần nối tiếp theo chiều cuộn. */
+:root{color-scheme:light;--bg:#eef8f9;--ink:#1d2a3a;--mute:#5e6d80;--card:#fff;--pink:#ef6f8e;--blue:#5aa6d6;--line:#dbe9ee}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.h{font-family:"Dancing Script",cursive;font-size:clamp(36px,6vw,52px);line-height:1.1;text-align:center;margin:0 0 6px}
+.h+.bar{width:56px;height:3px;border-radius:3px;background:var(--pink);margin:0 auto 36px}
+.in{max-width:1100px;margin:0 auto}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:600;cursor:pointer}
+.btn.main{background:var(--ink);color:#fff}
+.ph{background:linear-gradient(150deg,var(--a),var(--b));display:grid;place-items:center;color:#fff;font-weight:700}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 30% 20%,#d9eefc,#eef3ff 60%,#f3f0ff)}
+.gcard{width:min(100%,420px);background:#fff;border-radius:22px;padding:16px 16px 22px;box-shadow:0 20px 60px rgba(60,90,140,.2);text-align:center}
+.gimg{height:190px;border-radius:14px;overflow:hidden}
+.gimg img{width:100%;height:100%;object-fit:cover}
+.gq{font-weight:700;font-size:18px;margin:16px 0 14px}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gopts button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#f7fbfd;font-weight:600;cursor:pointer;color:var(--ink)}
+.gopts button:hover{border-color:var(--blue)}
+.gopts button.sai{border-color:var(--pink);background:#ffeef2;animation:lac .4s}
+@keyframes lac{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.gmsg{min-height:1.6em;margin:12px 0 0;font-weight:600;color:var(--pink)}
+.gate.mo{animation:mo .7s forwards}
+@keyframes mo{to{opacity:0;transform:scale(1.06);visibility:hidden}}
+</style>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gq">
+ <div class="gcard">
+  <div class="gimg ph" style="--a:#8ec5e8;--b:#5a7fc0" id="gimg">Ảnh lớp</div>
+  <p class="gq" id="gq"></p>
+  <div class="gopts" id="gopts"></div>
+  <p class="gmsg" id="gmsg" aria-live="polite"></p>
+ </div>
+</div>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;justify-content:space-between;padding:10px max(5vw,16px);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:"Dancing Script",cursive;font-size:26px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;justify-content:flex-end;font-size:14px;font-weight:500}
+.links a{color:var(--ink);text-decoration:none;padding:6px 0}
+.links a:hover{color:var(--pink)}
+.nhac{border:0;background:none;cursor:pointer;font:inherit;font-weight:500;color:var(--ink);padding:6px 0}
+.nhac[aria-pressed=true]{color:var(--pink)}
+@media(max-width:720px){.links{display:none}.nav .nhac{margin-left:auto}}
+</style>
+<nav class="nav">
+ <a class="logo" href="#top" id="logo">Thanh Xuân</a>
+ <div class="links">
+  <a href="#top">Trang chủ</a><a href="#thanhvien">Thành viên</a><a href="#khoanhkhac">Khoảnh khắc</a><a href="#dongthoigian">Dòng thời gian</a><a href="#luubut">Lưu bút</a>
+ </div>
+ <button class="nhac" id="nhac" aria-pressed="false">♪ Nhạc</button>
+ <audio id="audio" src="nhac.mp3" loop preload="none"></audio>
+</nav>
+
+<style>
+.hero{position:relative;min-height:min(88vh,720px);display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden}
+.hero .bg{position:absolute;inset:0;--a:#7db7e3;--b:#3f5f9c}
+.hero .bg img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,20,40,.15),rgba(10,20,40,.45))}
+.hero>div:not(.bg){position:relative;z-index:1;padding:0 16px}
+.hero h1{font-family:"Dancing Script",cursive;font-size:clamp(48px,10vw,96px);line-height:1;margin:0 0 12px;text-shadow:0 4px 20px rgba(0,0,0,.35)}
+.hero p{font-size:clamp(16px,2.4vw,20px);margin:0 auto 24px;max-width:36ch;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.hero .btn{background:rgba(255,255,255,.9);border-color:#fff}
+.note-sm{font-size:13px;color:var(--mute);text-align:center;margin:-24px 0 28px}
+</style>
+<header class="hero" id="top">
+ <div class="bg ph" id="herobg"></div>
+ <div>
+  <h1 id="tieude">Thanh Xuân Của Chúng Ta</h1>
+  <p id="phude">12E · 2024–2027 · Ba năm, một mái trường, một tập thể không thể nào quên.</p>
+  <a class="btn" href="#thanhvien" style="display:inline-flex;align-items:center;text-decoration:none">Khám phá kỷ niệm</a>
+ </div>
+</header>
+
+<style>
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px}
+.mc{background:var(--card);border-radius:18px;padding:12px 12px 14px;border:0;box-shadow:0 8px 24px rgba(40,80,110,.09);cursor:pointer;text-align:center;color:var(--ink);transition:transform .25s,box-shadow .25s}
+.mc:hover{transform:translateY(-6px);box-shadow:0 16px 34px rgba(40,80,110,.16)}
+.mc .p{aspect-ratio:4/5;border-radius:12px;overflow:hidden;font-size:42px}
+.mc .p img,.pop .av img{width:100%;height:100%;object-fit:cover;display:block}
+.mc b{display:block;margin-top:10px}
+.pop{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(30,45,70,.45);backdrop-filter:blur(6px)}
+.pbox{position:relative;width:min(100%,360px);background:#fff;border-radius:20px;padding:26px 24px;text-align:center;animation:len .3s ease}
+@keyframes len{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.pop .av{width:96px;height:96px;border-radius:18px;overflow:hidden;margin:0 auto 10px;font-size:34px}
+.pop h3{margin:0;font-size:22px}
+.pop .bd{color:var(--mute);margin:0 0 16px;font-size:14px}
+.pop dl{text-align:left;margin:0}
+.pop dt{font-size:12px;color:var(--mute);margin-top:12px}
+.pop dt::before{content:"♥ ";color:var(--pink)}
+.pop dd{margin:2px 0 0;font-weight:500}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--mute)}
+</style>
+<section class="band" id="thanhvien">
+ <div class="in">
+  <h2 class="h">Thành Viên</h2><div class="bar"></div>
+  <p class="note-sm">Tên, ảnh và lời nhắn dưới đây là mẫu — thay bằng của lớp bạn.</p>
+  <div class="mem" id="mem"></div>
+ </div>
+</section>
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="pten">
+ <div class="pbox">
+  <button class="x" data-close aria-label="Đóng">×</button>
+  <div class="av ph" id="pav"></div>
+  <h3 id="pten"></h3>
+  <p class="bd" id="pbd"></p>
+  <dl><dt>Sở thích</dt><dd id="pst"></dd><dt>Lời nhắn</dt><dd id="pln"></dd></dl>
+ </div>
+</div>
+
+<style>
+.gal{columns:4 220px;column-gap:14px}
+.gi{break-inside:avoid;margin:0 0 14px;border-radius:14px;overflow:hidden;cursor:zoom-in;display:block;width:100%;border:0;padding:0;background:none}
+.gi .ph{width:100%;font-size:14px;transition:transform .4s}
+.gi:hover .ph{transform:scale(1.04)}
+.gi img{width:100%;display:block}
+.lb{position:fixed;inset:0;z-index:45;background:rgba(15,20,30,.88);display:grid;place-items:center;padding:16px}
+.lbi{width:min(92vw,820px);max-height:76vh;border-radius:14px;overflow:hidden}
+.lbi .ph{width:100%;aspect-ratio:4/3;font-size:18px}
+.lbi img{width:100%;max-height:76vh;object-fit:contain;display:block}
+.lbcap{color:#fff;text-align:center;margin:10px 0}
+.emo{display:flex;gap:4px;justify-content:center;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 8px;width:max-content;margin:0 auto}
+.emo button{width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer;border-radius:50%;transition:transform .15s}
+.emo button:hover{transform:scale(1.25)}
+.arr{position:fixed;top:50%;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.85);font-size:22px;cursor:pointer;transform:translateY(-50%)}
+.arr.l{left:12px}.arr.r{right:12px}
+.lb .x{color:#fff;position:fixed}
+.fly{position:fixed;z-index:60;pointer-events:none;font-size:26px;animation:bay 1.6s ease-out forwards}
+@keyframes bay{to{transform:translate(var(--dx),-60vh) rotate(var(--r));opacity:0}}
+</style>
+<section class="band" id="khoanhkhac" style="background:#fff">
+ <div class="in">
+  <h2 class="h">Khoảnh Khắc Đáng Nhớ</h2><div class="bar"></div>
+  <div class="gal" id="gal"></div>
+ </div>
+</section>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Xem ảnh">
+ <button class="x" data-close aria-label="Đóng">×</button>
+ <button class="arr l" id="prev" aria-label="Ảnh trước">‹</button>
+ <div><div class="lbi" id="lbi"></div><p class="lbcap" id="lbcap"></p>
+  <div class="emo" id="emo"></div></div>
+ <button class="arr r" id="next" aria-label="Ảnh sau">›</button>
+</div>
+
+<style>
+.tl{position:relative;max-width:820px;margin:0 auto;padding:10px 0}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#9fb3c8;transform:translateX(-1px)}
+.ev{position:relative;width:50%;padding:14px 34px}
+.ev:nth-child(odd){margin-left:50%}
+.ev:nth-child(even){text-align:right}
+.ev::before{content:"";position:absolute;top:28px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.ev:nth-child(odd)::before{left:-7px}.ev:nth-child(even)::before{right:-7px}
+.ev .c{background:#fff;border-radius:14px;padding:14px 18px;box-shadow:0 6px 20px rgba(40,80,110,.08)}
+.ev small{color:var(--mute)}
+.ev h3{font-family:"Dancing Script",cursive;font-size:24px;margin:2px 0}
+.ev p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:640px){.tl::before{left:12px}.ev,.ev:nth-child(odd){width:100%;margin-left:0;padding:10px 0 10px 36px;text-align:left}.ev:nth-child(odd)::before,.ev:nth-child(even)::before{left:5px;right:auto}}
+</style>
+<section class="band" id="dongthoigian">
+ <h2 class="h">Dòng Thời Gian</h2><div class="bar"></div>
+ <div class="tl" id="tl"></div>
+</section>
+
+<style>
+.vid{max-width:980px;margin:0 auto;border-radius:18px;overflow:hidden;background:#111;aspect-ratio:16/9;position:relative}
+.vid video{width:100%;height:100%;display:block}
+.vid .empty{position:absolute;inset:0;display:grid;place-items:center;color:#cfd8e3;text-align:center;padding:20px;font-size:15px}
+</style>
+<section class="band" style="background:#fff">
+ <h2 class="h">Phim Ngắn Kỷ Niệm</h2><div class="bar"></div>
+ <div class="vid"><video id="video" src="phim.mp4" controls playsinline preload="metadata"></video><div class="empty" id="vempty" hidden>Chỗ này sẽ phát phim kỷ niệm của lớp.<br>Đặt file video tên phim.mp4 cạnh trang web là xong.</div></div>
+</section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.nt{position:relative;min-height:160px;padding:18px 16px 14px;font-family:"Dancing Script",cursive;font-size:20px;line-height:1.3;box-shadow:0 8px 18px rgba(40,60,90,.12);transform:rotate(var(--r));transition:transform .2s;display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:anywhere}
+.nt:hover{transform:rotate(0) scale(1.04);z-index:1}
+.nt::before{content:"";position:absolute;top:-8px;left:50%;width:54px;height:16px;background:rgba(255,255,255,.6);transform:translateX(-50%) rotate(-3deg)}
+.nt span{text-align:right;font-size:17px;opacity:.75}
+.viet{max-width:560px;margin:40px auto 0;background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(40,80,110,.08)}
+.viet h3{margin:0 0 10px;font-size:18px}
+.viet input,.viet textarea{width:100%;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:10px;color:var(--ink);background:#fff}
+.viet textarea{min-height:90px;resize:vertical}
+.viet small{display:block;color:var(--mute);margin-top:8px}
+footer{text-align:center;padding:30px 16px 40px;color:var(--mute);font-size:14px}
+</style>
+<section class="band" id="luubut">
+ <div class="in">
+  <h2 class="h">Những Lời Nhắn Nhủ</h2><div class="bar"></div>
+  <div class="notes" id="notes"></div>
+  <form class="viet" id="form">
+   <h3>Để lại một lời nhắn</h3>
+   <label class="sr" for="fn" hidden>Tên</label>
+   <input id="fn" placeholder="Tên bạn" maxlength="40" required>
+   <textarea id="fm" placeholder="Viết gì đó cho lớp mình…" maxlength="160" required aria-label="Lời nhắn"></textarea>
+   <button class="btn main">Dán lên bảng</button>
+   <small>Bản mẫu: lời nhắn chỉ lưu trên máy bạn. Bản thật có thể nối Google Sheet để cả lớp cùng thấy.</small>
+  </form>
+ </div>
+</section>
+<footer>Made with ♥ by 12E · Thanh xuân không quay lại, nhưng kỷ niệm thì ở lại mãi.</footer>
+
+<script>
+{
+// ===================== SỬA NỘI DUNG Ở ĐÂY =====================
+const CAU_DO = { hoi: "Biệt danh của lớp trưởng là gì?", dap: ["A. Đại Ca", "B. Bé Điệu", "C. Sư Tử", "D. Boss"], dung: 3 };
+// Ảnh: đặt file vào thư mục anh/ rồi ghi tên file. Chưa có ảnh thì hiện khung màu.
+const ANH_LOP = "anh/ca-lop.jpg";
+const THANH_VIEN = [
+  { ten: "Đức Nghĩa", bd: "Camonvidaden", st: "Du lịch, chụp ảnh", ln: "Yêu cả nhà.", anh: "anh/an-binh.jpg" },
+  { ten: "Phương Thảo", bd: "Ielts 7.5", st: "Vẽ, nghe nhạc", ln: "Mong mãi là 12E của nhau.", anh: "anh/thu-ngan.jpg" },
+  { ten: "Quang Tú", bd: "Anh Jack", st: "Đọc truyện, nấu ăn", ln: "Nhớ hẹn họp lớp mỗi năm nha!", anh: "anh/le-chi.jpg" },
+  { ten: "Ngọc Hà Anh", bd: "cô nàng spotify", st: "Bóng đá", ln: "Cảm ơn vì 3 năm đầy tiếng cười.", anh: "anh/hoang-dung.jpg" },
+  { ten: "Tuấn Kiên", bd: "Kân Triền", st: "Chơi guitar", ln: "Đi đâu cũng nhớ về nhau nhé.", anh: "anh/do-hai.jpg" },
+  { ten: "Minh Trường", bd: "Tàn nhưng không phế", st: "Nhảy, hát karaoke", ln: "Thanh xuân có các cậu là đủ.", anh: "anh/bao-thy.jpg" }
+];
+const KHOANH_KHAC = [
+  { anh: "anh/k1.jpg", cap: "Tung mũ ngày kỷ yếu", h: 3 }, { anh: "anh/k2.jpg", cap: "Hội trại 26/3", h: 4 },
+  { anh: "anh/k3.jpg", cap: "Giờ ra chơi", h: 2.6 }, { anh: "anh/k4.jpg", cap: "Áo dài 20/11", h: 4 },
+  { anh: "anh/k5.jpg", cap: "Dã ngoại cuối năm", h: 3 }, { anh: "anh/k6.jpg", cap: "Cả lớp dưới gốc phượng", h: 2.6 },
+  { anh: "anh/k7.jpg", cap: "Văn nghệ khai giảng", h: 3.6 }, { anh: "anh/k8.jpg", cap: "Bữa liên hoan cuối cấp", h: 3 }
+];
+const DONG_THOI_GIAN = [
+  { t: "Tháng 9, 2024", ten: "Ngày đầu gặp nhau", nd: "Những gương mặt lạ lẫm bước vào lớp 10." },
+  { t: "Tháng 3, 2025", ten: "Hội trại đầu tiên", nd: "Thức trắng dựng trại, cháy hết mình." },
+  { t: "Tháng 11, 2025", ten: "Tri ân thầy cô", nd: "Những bó hoa thay lời muốn nói." },
+  { t: "Tháng 9, 2026", ten: "Ngày khai giảng cuối", nd: "Bắt đầu hành trình cuối cùng dưới mái trường." },
+  { t: "Tháng 1, 2027", ten: "Lễ kỷ yếu", nd: "Áo cử nhân, mũ tung lên trời và những cái ôm." }
+];
+const LOI_NHAN = [
+  
+];
+// ===============================================================
+
+const $ = id => document.getElementById(id);
+const el = (t, p = {}) => Object.assign(document.createElement(t), p);
+const MAU = [["#f7a8b8", "#d9607f"], ["#9ccbe8", "#4f86c6"], ["#b6e0c5", "#4fa57a"], ["#f8d48a", "#e0954a"], ["#c8b6f0", "#7c63c8"], ["#a9e3e0", "#3d9ea0"]];
+const NOTE = ["#fff8c5", "#ffd7e0", "#d6f5e3", "#d9ecff", "#eadcff", "#ffe6cc"];
+// ảnh có sẵn thì hiện, chưa có thì hiện khung màu kèm chữ
+const anh = (box, src, label, i) => {
+  const [a, b] = MAU[i % MAU.length]; box.classList.add("ph"); box.style.setProperty("--a", a); box.style.setProperty("--b", b); box.textContent = label;
+  if (!src) return; const img = new Image(); img.alt = label;
+  img.onload = () => { box.textContent = ""; box.classList.remove("ph"); box.append(img); }; img.src = src;
+};
+const initials = n => n.split(/\s+/).map(w => w[0]).slice(-2).join("").toUpperCase();
+
+// ---- Câu đố mở cửa ----
+let daMo = false; try { daMo = sessionStorage.getItem("mo") === "1"; } catch {}
+$("gq").textContent = CAU_DO.hoi; anh($("gimg"), ANH_LOP, "Ảnh lớp", 1);
+CAU_DO.dap.forEach((d, i) => { const b = el("button", { textContent: d }); b.onclick = () => {
+  if (i === CAU_DO.dung) { $("gmsg").style.color = "#3a9a6a"; $("gmsg").textContent = "Chuẩn rồi! Chào mừng về nhà 12E ♥"; try { sessionStorage.setItem("mo", "1"); } catch {} setTimeout(() => $("gate").classList.add("mo"), 600); setTimeout(() => $("gate").hidden = true, 1300); }
+  else { b.classList.remove("sai"); void b.offsetWidth; b.classList.add("sai"); $("gmsg").style.color = ""; $("gmsg").textContent = "Sai rồi! Có phải người lớp mình không đấy? 🤨"; } };
+  $("gopts").append(b); });
+if (daMo) $("gate").hidden = true;
+
+// ---- Ảnh bìa ----
+anh($("herobg"), ANH_LOP, "", 1);
+
+// ---- Thành viên ----
+const pop = $("pop"); let lastFocus = null;
+const open = d => { lastFocus = document.activeElement; d.hidden = false; d.querySelector("[data-close]").focus(); };
+const close = d => { d.hidden = true; lastFocus && lastFocus.focus(); };
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => close(b.closest(".pop,.lb")));
+pop.onclick = e => { if (e.target === pop) close(pop); };
+THANH_VIEN.forEach((m, i) => {
+  const c = el("button", { className: "mc" }); c.setAttribute("aria-label", "Xem " + m.ten);
+  const p = el("div", { className: "p" }); anh(p, m.anh, initials(m.ten), i);
+  c.append(p, el("b", { textContent: m.ten }));
+  c.onclick = () => { $("pav").innerHTML = ""; $("pav").className = "av"; anh($("pav"), m.anh, initials(m.ten), i);
+    $("pten").textContent = m.ten; $("pbd").textContent = m.bd; $("pst").textContent = m.st; $("pln").textContent = m.ln; open(pop); };
+  $("mem").append(c);
+});
+
+// ---- Khoảnh khắc + xem ảnh lớn + thả cảm xúc ----
+let cur = 0; const lb = $("lb");
+const veLb = () => { const k = KHOANH_KHAC[cur]; const box = el("div"); $("lbi").innerHTML = ""; $("lbi").append(box); anh(box, k.anh, k.cap, cur); $("lbcap").textContent = `${k.cap} · ${cur + 1}/${KHOANH_KHAC.length}`; };
+KHOANH_KHAC.forEach((k, i) => {
+  const b = el("button", { className: "gi" }); b.setAttribute("aria-label", "Xem ảnh: " + k.cap);
+  const box = el("div"); box.style.aspectRatio = `4/${k.h}`; anh(box, k.anh, k.cap, i + 2); b.append(box);
+  b.onclick = () => { cur = i; veLb(); open(lb); }; $("gal").append(b);
+});
+const step = d => { cur = (cur + d + KHOANH_KHAC.length) % KHOANH_KHAC.length; veLb(); };
+$("prev").onclick = () => step(-1); $("next").onclick = () => step(1);
+lb.onclick = e => { if (e.target === lb) close(lb); };
+addEventListener("keydown", e => { if (!lb.hidden) { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); }
+  if (e.key === "Escape") { if (!lb.hidden) close(lb); else if (!pop.hidden) close(pop); } });
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+["👍", "❤️", "😍", "😂", "😮", "😢"].forEach(em => { const b = el("button", { textContent: em }); b.setAttribute("aria-label", "Thả " + em);
+  b.onclick = () => { if (reduce) return; const r = b.getBoundingClientRect();
+    for (let i = 0; i < 14; i++) { const f = el("span", { className: "fly", textContent: em });
+      f.style.left = r.left + r.width / 2 - 13 + "px"; f.style.top = r.top + "px";
+      f.style.setProperty("--dx", (Math.random() * 360 - 180).toFixed(0) + "px"); f.style.setProperty("--r", (Math.random() * 90 - 45).toFixed(0) + "deg");
+      f.style.animationDelay = (i * 0.05) + "s"; document.body.append(f); setTimeout(() => f.remove(), 2400); } };
+  $("emo").append(b); });
+
+// ---- Dòng thời gian ----
+DONG_THOI_GIAN.forEach(e => { const d = el("div", { className: "ev" }), c = el("div", { className: "c" });
+  c.append(el("small", { textContent: e.t }), el("h3", { textContent: e.ten }), el("p", { textContent: e.nd })); d.append(c); $("tl").append(d); });
+
+// ---- Phim ----
+$("video").onerror = () => { $("video").hidden = true; $("vempty").hidden = false; };
+$("video").addEventListener("error", $("video").onerror, true);
+setTimeout(() => { if ($("video").networkState === 3) $("video").onerror(); }, 1500);
+
+// ---- Lưu bút ----
+let rieng = []; try { rieng = JSON.parse(localStorage.getItem("luubut") || "[]"); } catch {}
+const veNotes = () => { $("notes").innerHTML = ""; [...LOI_NHAN, ...rieng].forEach(([nd, ten], i) => {
+  const n = el("div", { className: "nt" }); n.style.background = NOTE[i % NOTE.length]; n.style.setProperty("--r", ((i * 37) % 7 - 3) + "deg");
+  n.append(el("p", { textContent: nd, style: "margin:0" }), el("span", { textContent: "– " + ten })); $("notes").append(n); }); };
+veNotes();
+$("form").onsubmit = e => { e.preventDefault(); const ten = $("fn").value.trim(), nd = $("fm").value.trim(); if (!ten || !nd) return;
+  rieng.push([nd, ten]); try { localStorage.setItem("luubut", JSON.stringify(rieng)); } catch {} veNotes(); $("fm").value = ""; $("notes").lastChild.scrollIntoView({ block: "center" }); };
+
+// ---- Nhạc ----
+$("nhac").onclick = async () => { const a = $("audio"), b = $("nhac");
+  if (a.paused) { try { await a.play(); b.setAttribute("aria-pressed", "true"); b.textContent = "♪ Đang phát"; } catch { b.textContent = "♪ Chưa có nhạc"; setTimeout(() => b.textContent = "♪ Nhạc", 1800); } }
+  else { a.pause(); b.setAttribute("aria-pressed", "false"); b.textContent = "♪ Nhạc"; } };
+}
+</script>
+</body>
+</html>
